@@ -18,11 +18,15 @@ import {
 const ROOT = repoRoot();
 const MANIFEST = path.join(ROOT, "tools", "skills.manifest.json");
 const LOCK = path.join(ROOT, "skills-lock.json");
-const CLI = "skills@latest";
+let CLI = "skills@latest";
+const NAME_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const SOURCE_RE = /^[\w.-]+\/[\w.-]+$/;
 
 function loadManifest() {
   if (!fs.existsSync(MANIFEST)) throw new Error("tools/skills.manifest.json이 없다.");
-  return readJson(MANIFEST);
+  const m = readJson(MANIFEST);
+  if (typeof m.cliVersion === "string" && m.cliVersion) CLI = m.cliVersion;
+  return m;
 }
 function saveManifest(m) {
   m.skills.sort((a, b) => a.name.localeCompare(b.name));
@@ -76,10 +80,12 @@ async function upstreamTreeSha(e) {
 }
 
 async function stamp(e, { updated = true } = {}) {
-  e.treeSha = await upstreamTreeSha(e);
-  e.pinnedCommit = (await githubGet(`/repos/${e.owner}/${e.repo}/commits/${e.ref}`)).data.sha;
+  const sha = await upstreamTreeSha(e);
+  const changed = sha !== e.treeSha;
+  e.treeSha = sha;
+  if (changed || !e.pinnedCommit) e.pinnedCommit = (await githubGet(`/repos/${e.owner}/${e.repo}/commits/${e.ref}`)).data.sha;
   e.lastChecked = today();
-  if (updated) e.lastUpdated = today();
+  if (updated && changed) e.lastUpdated = today();
 }
 
 function assertClean(m) {
@@ -114,6 +120,8 @@ function mirror(m, name) {
 }
 
 function installArgs(e) {
+  if (!SOURCE_RE.test(e.source)) throw new Error(`출처 형식 오류: ${e.source} (owner/repo)`);
+  if (!NAME_RE.test(e.name)) throw new Error(`스킬 이름 규칙 위반: ${e.name} (소문자·숫자·하이픈만)`);
   return ["-y", CLI, "add", e.source, "--skill", e.name, "-a", "claude-code", "-a", "codex", "--copy", "-y"];
 }
 
@@ -127,8 +135,9 @@ function pickTargets(m, a, { githubOnly = true } = {}) {
 async function cmdAdd(a) {
   const source = a._[1];
   const name = a.skill;
-  if (!source || !name || Array.isArray(name)) throw new Error("사용법: add <owner/repo> --skill <name>");
-  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) throw new Error(`스킬 이름 규칙 위반: ${name} (소문자·숫자·하이픈만)`);
+  const str = (v, d = "") => (typeof v === "string" ? v : d);
+  if (typeof source !== "string" || typeof name !== "string") throw new Error("사용법: add <owner/repo> --skill <name>");
+  if (!NAME_RE.test(name)) throw new Error(`스킬 이름 규칙 위반: ${name} (소문자·숫자·하이픈만)`);
   const m = loadManifest();
   if (m.skills.some((x) => x.name === name)) throw new Error(`${name}은 이미 매니페스트에 있다. update를 쓴다.`);
   assertClean(m);
@@ -136,17 +145,22 @@ async function cmdAdd(a) {
   const e = {
     name, source: `${owner}/${repo}`, sourceType: "github", owner, repo,
     ref: await defaultBranch(owner, repo), upstreamPath: null, treeSha: null, pinnedCommit: null,
-    license: a.license || "확인 필요", category: a.category || "process", purpose: a.purpose || "",
-    invoke: { claude: `/${name}`, codex: `$${name}` }, updateStrategy: "readd",
+    license: str(a.license, "확인 필요"), category: str(a.category, "process"), purpose: str(a.purpose),
+    invoke: { claude: `/${name}`, codex: `$${name}` },
     addedAt: today(), lastChecked: null, lastUpdated: null,
-    reviewNotes: a.notes || "", expires: "분기 점검에서 2회 연속 미사용이면 제거",
+    reviewNotes: str(a.notes), expires: "분기 점검에서 2회 연속 미사용이면 제거",
   };
   console.log(`> npx ${installArgs(e).join(" ")}`);
   runNpx(installArgs(e), ROOT);
   mirror(m, name);
-  e.upstreamPath = await findUpstreamPath(e);
-  await stamp(e);
   m.skills.push(e);
+  try {
+    e.upstreamPath = await findUpstreamPath(e);
+    await stamp(e);
+  } catch (err) {
+    saveManifest(m);
+    throw new Error(`${name} 설치는 됐지만 핀 기록에 실패했다: ${err.message}\n  매니페스트는 저장했다. 다시 시도: node tools/skills-sync.mjs pin ${name}`);
+  }
   saveManifest(m);
   verifyOne(m, e, true);
   console.log(`추가 완료: ${name} (${e.upstreamPath} @ ${e.treeSha.slice(0, 8)}). docs/하네스/스킬목록.md를 갱신하고 PR로 올린다.`);
@@ -157,15 +171,15 @@ async function cmdUpdate(a) {
   const targets = pickTargets(m, a);
   if (!a["dry-run"]) assertClean(m);
   for (const e of targets) {
-    const args = e.updateStrategy === "cli" ? ["-y", CLI, "update", "-p", "-y"] : installArgs(e);
+    const args = installArgs(e);
     console.log(`> npx ${args.join(" ")}`);
     if (a["dry-run"]) continue;
     runNpx(args, ROOT);
     mirror(m, e.name);
     await stamp(e);
+    saveManifest(m);
   }
   if (a["dry-run"]) return;
-  saveManifest(m);
   const d = run("git", ["diff", "--stat", "--", ...m.dirs, "skills-lock.json", "tools/skills.manifest.json"], { cwd: ROOT });
   console.log(d.stdout.trim() || "상류와 동일. 변경 없음.");
   console.log("변경이 있으면 diff를 검토(프롬프트 톤, 새 외부 호출, 스크립트 추가)한 뒤 verify → PR.");
@@ -202,9 +216,9 @@ async function cmdCheck(a) {
   }
   if (a["with-cli"]) {
     const r = runNpx(["-y", CLI, "check"], ROOT, true);
-    console.log("\n[npx skills check]\n" + (r.stdout || r.stderr));
+    (a.json ? console.error : console.log)("\n[npx skills check]\n" + (r.stdout || r.stderr));
   }
-  if (rows.some((r) => r.status === "갱신 가능")) console.log("\n갱신: node tools/skills-sync.mjs update <name>");
+  if (!a.json && rows.some((r) => r.status === "갱신 가능")) console.log("\n갱신: node tools/skills-sync.mjs update <name>");
   if (rows.some((r) => r.status.startsWith("조회 실패"))) process.exitCode = 1;
 }
 
@@ -226,7 +240,7 @@ function verifyOne(m, e, throwOnFail) {
     problems.push(...diffDirs(a, b));
     const fm = readFrontmatter(path.join(a, "SKILL.md"));
     if ((fm.name || e.name) !== e.name) problems.push(`frontmatter name(${fm.name})이 폴더명과 다름`);
-    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(e.name)) problems.push("이름 규칙 위반(소문자·숫자·하이픈)");
+    if (!NAME_RE.test(e.name)) problems.push("이름 규칙 위반(소문자·숫자·하이픈)");
   }
   if (throwOnFail && problems.length) throw new Error(`${e.name} 검증 실패:\n  ` + problems.join("\n  "));
   return problems;
@@ -244,6 +258,10 @@ function cmdVerify(a) {
     else console.log(`통과 ${e.name}`);
     if (e.sourceType === "github" && !lock[e.name]) warnings.push(`${e.name}: skills-lock.json에 항목 없음`);
     if (e.sourceType === "github" && !e.treeSha) warnings.push(`${e.name}: 핀이 없음(node tools/skills-sync.mjs pin ${e.name})`);
+    if (e.sourceType === "github" && e.treeSha) {
+      const local = run("git", ["rev-parse", `HEAD:${m.dirs[0]}/${e.name}`], { cwd: ROOT, allowFail: true });
+      if (local.status === 0 && local.stdout.trim() !== e.treeSha) warnings.push(`${e.name}: 커밋된 복사본의 tree SHA가 핀과 다르다(내용 수정 또는 실행 비트 차이). 상류와 같아야 하면 update ${e.name}`);
+    }
     if (fs.existsSync(path.join(personal, e.name))) warnings.push(`${e.name}: ~/.claude/skills에 같은 이름이 있어 개인 스킬이 우선 적용된다`);
   }
   const known = new Set(m.skills.map((e) => e.name));

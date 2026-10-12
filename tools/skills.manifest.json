@@ -1,7 +1,7 @@
 {
   "version": 1,
   "skeletonVersion": "0.1.0",
-  "cliVersion": "skills@latest",
+  "cliVersion": "skills@1.7.2",
   "agents": [
     "claude-code",
     "codex"
@@ -28,7 +28,6 @@
         "claude": "/brainstorming",
         "codex": "$brainstorming"
       },
-      "updateStrategy": "readd",
       "addedAt": "2026-10-12",
       "lastChecked": "2026-10-12",
       "lastUpdated": "2026-10-12",
@@ -52,7 +51,6 @@
         "claude": "/grill-me",
         "codex": "$grill-me"
       },
-      "updateStrategy": "readd",
       "addedAt": "2026-10-12",
       "lastChecked": "2026-10-12",
       "lastUpdated": "2026-10-12",
@@ -76,7 +74,6 @@
         "claude": "/grilling",
         "codex": "$grilling"
       },
-      "updateStrategy": "readd",
       "addedAt": "2026-10-12",
       "lastChecked": "2026-10-12",
       "lastUpdated": "2026-10-12",
@@ -116,7 +113,6 @@
         "claude": "/test-driven-development",
         "codex": "$test-driven-development"
       },
-      "updateStrategy": "readd",
       "addedAt": "2026-10-12",
       "lastChecked": "2026-10-12",
       "lastUpdated": "2026-10-12",
@@ -140,7 +136,6 @@
         "claude": "/web-design-guidelines",
         "codex": "$web-design-guidelines"
       },
-      "updateStrategy": "readd",
       "addedAt": "2026-10-12",
       "lastChecked": "2026-10-12",
       "lastUpdated": "2026-10-12",
@@ -164,7 +159,6 @@
         "claude": "/writing-plans",
         "codex": "$writing-plans"
       },
-      "updateStrategy": "readd",
       "addedAt": "2026-10-12",
       "lastChecked": "2026-10-12",
       "lastUpdated": "2026-10-12",

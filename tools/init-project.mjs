@@ -51,7 +51,8 @@ function preflight(a) {
     if (git(["show-ref", "--verify", "--quiet", `refs/heads/${RECORDS_BRANCH}`], { allowFail: true }).status === 0)
       throw new Error(`로컬에 ${RECORDS_BRANCH} 브랜치가 이미 있다.`);
     const remote = git(["ls-remote", "--heads", "origin", RECORDS_BRANCH], { allowFail: true });
-    if (remote.status === 0 && remote.stdout.trim()) throw new Error(`원격에 ${RECORDS_BRANCH} 브랜치가 이미 있다.`);
+    if (remote.status !== 0) console.log(`경고: origin을 조회하지 못해 원격 ${RECORDS_BRANCH} 존재 여부는 확인하지 않았다.`);
+    else if (remote.stdout.trim()) throw new Error(`원격에 ${RECORDS_BRANCH} 브랜치가 이미 있다.`);
     if (fs.existsSync(WORKTREE)) throw new Error(`${WORKTREE_REL} 폴더가 이미 있다.`);
   }
   const node = process.versions.node;
@@ -71,26 +72,32 @@ async function collectValues(a) {
   const values = {
     PROJECT_NAME: await pick("name", "프로젝트 이름", repo),
     PROJECT_PURPOSE: await pick("purpose", "프로젝트 목적(한 줄)", "미정"),
-    GITHUB_ORG: await pick("org", "GitHub 소유자(조직 또는 계정)", ri.org || "owner"),
+    GITHUB_ORG: await pick("org", "GitHub 소유자(조직 또는 계정)", ri.org),
     GITHUB_REPO: repo,
     AI_PREFIX_CODEX: await pick("codex-prefix", "Codex 작업 브랜치 접두사", "codex/"),
     AI_PREFIX_CLAUDE: await pick("claude-prefix", "Claude 작업 브랜치 접두사", "claude/"),
     DATE: today(),
     SKELETON_VERSION: skeletonVersion(),
   };
+  if (!values.GITHUB_ORG) throw new Error("GitHub 소유자를 알 수 없다. origin 원격을 추가하거나 --org를 지정한다.");
   return values;
 }
 
 /** main 트리의 텍스트 파일에서 플레이스홀더를 치환하고 README의 템플릿 안내 블록을 지운다. */
+function transform(f, text, values) {
+  let out = replaceTokens(text, values);
+  if (path.basename(f) === "README.md" && path.dirname(f) === ROOT) {
+    out = out.replace(/<!-- template:start -->[\s\S]*?<!-- template:end -->\r?\n?/g, "");
+  }
+  return out;
+}
+
 function replacePlaceholders(values, dryRun) {
   const changed = [];
   for (const f of walk(ROOT, { skip: SKIP_DIRS })) {
     if (!isText(f)) continue;
     const before = fs.readFileSync(f, "utf8");
-    let after = replaceTokens(before, values);
-    if (path.basename(f) === "README.md" && path.dirname(f) === ROOT) {
-      after = after.replace(/<!-- template:start -->[\s\S]*?<!-- template:end -->\r?\n?/g, "");
-    }
+    const after = transform(f, before, values);
     if (after !== before) {
       changed.push(path.relative(ROOT, f));
       if (!dryRun) fs.writeFileSync(f, after, "utf8");
@@ -99,7 +106,7 @@ function replacePlaceholders(values, dryRun) {
   const leftover = [];
   for (const f of walk(ROOT, { skip: SKIP_DIRS })) {
     if (!isText(f)) continue;
-    const text = dryRun ? replaceTokens(fs.readFileSync(f, "utf8"), values) : fs.readFileSync(f, "utf8");
+    const text = dryRun ? transform(f, fs.readFileSync(f, "utf8"), values) : fs.readFileSync(f, "utf8");
     const hits = text.match(TOKEN_RE);
     if (hits) leftover.push(`${path.relative(ROOT, f)}: ${[...new Set(hits)].join(" ")}`);
   }
@@ -119,6 +126,8 @@ function materializeRecords(values, dryRun) {
     if (isText(f)) fs.writeFileSync(dest, replaceTokens(fs.readFileSync(f, "utf8"), values), "utf8");
     else fs.copyFileSync(f, dest);
   }
+  const leftover = walk(WORKTREE, { skip: [".git"] }).filter((f) => isText(f) && TOKEN_RE.test(fs.readFileSync(f, "utf8")));
+  if (leftover.length) throw new Error("기록 파일에 치환되지 않은 자리표시자가 남았다:\n  " + leftover.map((f) => path.relative(ROOT, f)).join("\n  "));
   run("git", ["add", "-A"], { cwd: WORKTREE });
   run("git", ["commit", "-q", "-m", "docs: 협업 기록 브랜치 생성\n\n템플릿의 template/records/를 치환해 첫 기록을 만들었다."], { cwd: WORKTREE });
 }
@@ -142,10 +151,10 @@ function pushIfAsked(a) {
 function printChecklist(values, a) {
   const lines = [
     "",
-    `초기화 완료: ${values.PROJECT_NAME} (템플릿 v${values.SKELETON_VERSION}, ${values.DATE})`,
+    `${a["dry-run"] ? "[dry-run] 실제로 바꾼 것은 없다. 예정 결과: " : "초기화 완료: "}${values.PROJECT_NAME} (템플릿 v${values.SKELETON_VERSION}, ${values.DATE})`,
     "",
     "다음 확인:",
-    a.commit ? "  1. 커밋됨: main의 치환 결과" : "  1. git diff로 치환 결과를 확인하고 커밋: git commit -m \"chore: 템플릿 초기화\"",
+    a.commit ? "  1. 커밋됨: main의 치환 결과" : "  1. git diff --staged로 치환 결과를 확인하고 커밋: git commit -m \"chore: 템플릿 초기화\"",
     a["skip-records"] ? "  2. 기록 브랜치 생략됨" : `  2. 기록 브랜치 ${RECORDS_BRANCH}가 ${WORKTREE_REL}에 열려 있다. 진행상황을 채운 뒤 push하고 worktree를 정리한다.`,
     a.push ? "  3. push 완료" : `  3. push: git push -u origin main && git -C "${WORKTREE_REL}" push -u origin ${RECORDS_BRANCH}`,
     "  4. GitHub 설정: 기본 브랜치 main, Squash merge만 허용, 병합 후 브랜치 자동 삭제",
@@ -157,8 +166,10 @@ function printChecklist(values, a) {
 }
 
 const a = parseArgs(process.argv.slice(2));
+let started = false;
 try {
   preflight(a);
+  started = true;
   const values = await collectValues(a);
   const changed = replacePlaceholders(values, !!a["dry-run"]);
   console.log(`${a["dry-run"] ? "[dry-run] " : ""}치환 파일 ${changed.length}개: ${changed.join(", ")}`);
@@ -168,5 +179,6 @@ try {
   printChecklist(values, a);
 } catch (err) {
   console.error("오류: " + err.message);
+  if (started && !a["dry-run"]) console.error(`복구: git restore --staged . && git restore . ; 기록 브랜치가 생겼다면 git worktree remove --force ${WORKTREE_REL} && git branch -D ${RECORDS_BRANCH}`);
   process.exit(1);
 }

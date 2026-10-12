@@ -35,8 +35,19 @@ export function run(cmd, args = [], opts = {}) {
  * 경로를 인수로 넘기지 않고 cwd로만 위치를 정해 공백·한글 경로 문제를 피한다.
  */
 export function runNpx(args, cwd, allowFail = false) {
-  const quoted = args.map((a) => (/[\s"]/.test(a) ? `"${a.replace(/"/g, '\\"')}"` : a)).join(" ");
-  return run(`npx ${quoted}`, [], { cwd, shell: true, allowFail });
+  for (const a of args) {
+    if (!/^[\w@./:=-]+$/.test(a)) throw new Error(`npx 인수에 허용되지 않는 문자가 있다: ${a}`);
+  }
+  // 가능하면 셸 없이 node로 npx-cli.js를 직접 실행한다(따옴표·코드페이지 문제 회피).
+  const base = path.dirname(process.execPath);
+  const candidates = [
+    path.join(base, "node_modules", "npm", "bin", "npx-cli.js"),
+    path.join(base, "..", "lib", "node_modules", "npm", "bin", "npx-cli.js"),
+  ];
+  for (const cli of candidates) {
+    if (fs.existsSync(cli)) return run(process.execPath, [cli, ...args], { cwd, allowFail });
+  }
+  return run(`npx ${args.join(" ")}`, [], { cwd, shell: true, allowFail });
 }
 
 /** 디렉터리 아래 모든 파일(정렬). skip에 든 이름의 디렉터리는 건너뛴다. */
@@ -79,6 +90,7 @@ export function replaceTokens(text, map) {
 }
 
 export async function ask(question, def = "") {
+  if (!stdin.isTTY) throw new Error(`비대화형 환경에서는 질문할 수 없다. --yes와 플래그로 값을 준다: ${question}`);
   const rl = readline.createInterface({ input: stdin, output: stdout });
   try {
     const a = (await rl.question(def ? `${question} [${def}]: ` : `${question}: `)).trim();
@@ -126,10 +138,12 @@ export async function githubGet(apiPath) {
   const headers = { accept: "application/vnd.github+json", "user-agent": "ai-project-skeleton-tools" };
   const token = githubToken();
   if (token) headers.authorization = `Bearer ${token}`;
-  const res = await fetch("https://api.github.com" + apiPath, { headers });
+  const res = await fetch("https://api.github.com" + apiPath, { headers, signal: AbortSignal.timeout(20000) });
   const remaining = res.headers.get("x-ratelimit-remaining");
   if (!res.ok) {
-    const hint = remaining === "0" ? " (레이트 리밋 소진: GITHUB_TOKEN을 설정하거나 gh auth login)" : "";
+    const hint = remaining === "0" ? " (레이트 리밋 소진: GITHUB_TOKEN을 설정하거나 gh auth login)"
+      : res.status === 401 ? " (토큰이 만료됐거나 잘못됐다: GITHUB_TOKEN을 지우거나 gh auth login)"
+      : res.status === 403 || res.status === 429 ? " (요청 제한: 잠시 후 다시 시도)" : "";
     throw new Error(`GitHub API ${res.status} ${apiPath}${hint}`);
   }
   return { data: await res.json(), remaining };

@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-10-12
+
+### 수정
+- 코드 리뷰 반영. `runNpx`가 인수를 검증하고 가능하면 셸 없이 `npx-cli.js`를 직접 실행한다. `update` 경로의 출처·이름도 검증한다.
+- `skills-sync`: 값 없는 플래그 거부, `add` 핀 실패 시 매니페스트 저장과 `pin` 안내, `update`는 항목마다 매니페스트 저장, `check --json`은 순수 JSON, `verify`가 커밋된 복사본의 tree SHA를 핀과 비교, `stamp`는 변경이 있을 때만 `lastUpdated` 갱신. CLI 버전을 `skills@1.7.2`로 고정하고 `updateStrategy` 필드를 제거했다.
+- `init-project`: origin 조회 실패를 경고로 표시, `--yes`에서 소유자를 모르면 거부, dry-run도 README 안내 블록 제거를 반영, 기록 파일의 잔존 자리표시자 검사, dry-run 출력 문구와 `git diff --staged` 안내, 실패 시 복구 명령 안내.
+- GitHub API 호출에 20초 제한과 401·403 안내를 추가했고, 비대화형 환경에서는 질문 대신 `--yes` 사용을 요구한다.
+- brainstorming 스킬의 셸 스크립트 두 개에 실행 비트를 복원했다(상류와 tree SHA 일치).
+
 ## [0.1.1] - 2026-10-12
 
 ### 수정
