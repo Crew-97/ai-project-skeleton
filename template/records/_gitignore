@@ -1,0 +1,26 @@
+# 기록 브랜치: AI 로컬 설정과 임시 폴더는 추적하지 않는다
+/.agents/
+/.claude/
+/.codex/
+/.gemini/
+/.worktrees/
+/.tmp/
+/tmp/
+
+# 비밀정보와 개인 환경 파일
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+service-account*.json
+CLAUDE.local.md
+
+# 편집기·OS 임시 파일
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini

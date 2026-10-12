@@ -1,0 +1,32 @@
+# AI 로컬 설정은 추적하지 않고, 프로젝트 스킬 폴더만 추적한다
+/.agents/*
+!/.agents/skills/
+/.codex/
+/.claude/*
+!/.claude/skills/
+/.gemini/
+
+# 로컬 worktree와 일회성 검증 산출물
+/.worktrees/
+/.tmp/
+/tmp/
+
+# 비밀정보와 개인 환경 파일
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+credentials.json
+service-account*.json
+CLAUDE.local.md
+.claude/settings.local.json
+
+# 편집기·OS 임시 파일
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini

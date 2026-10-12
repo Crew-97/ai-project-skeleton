@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "skeletonVersion": "0.1.0",
+  "cliVersion": "skills@latest",
+  "agents": [
+    "claude-code",
+    "codex"
+  ],
+  "dirs": [
+    ".claude/skills",
+    ".agents/skills"
+  ],
+  "skills": [
+    {
+      "name": "brainstorming",
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "owner": "obra",
+      "repo": "superpowers",
+      "ref": "main",
+      "upstreamPath": "skills/brainstorming",
+      "treeSha": "abe5c2fed8c215d4b86b77be1d8a7d0b0562651c",
+      "pinnedCommit": "bb92a77741419a4ab5f06e711a283343f1ada0c3",
+      "license": "MIT",
+      "category": "process",
+      "purpose": "구현 전 설계 대화로 요구와 범위를 좁힌다",
+      "invoke": {
+        "claude": "/brainstorming",
+        "codex": "$brainstorming"
+      },
+      "updateStrategy": "readd",
+      "addedAt": "2026-10-12",
+      "lastChecked": "2026-10-12",
+      "lastUpdated": "2026-10-12",
+      "reviewNotes": "superpowers:writing-plans 참조는 로컬 /writing-plans로 읽는다. visual companion 스크립트는 Git Bash 필요. 설명문이 강해 창작 작업 대부분에서 자동 호출된다.",
+      "expires": "분기 점검에서 2회 연속 미사용이면 제거"
+    },
+    {
+      "name": "grill-me",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "owner": "mattpocock",
+      "repo": "skills",
+      "ref": "main",
+      "upstreamPath": "skills/productivity/grill-me",
+      "treeSha": "3df14e2d3a89459bf300614be9247e3ce74798f8",
+      "pinnedCommit": "49dd158d1076134a641b33efb035946536778336",
+      "license": "MIT",
+      "category": "review",
+      "purpose": "설계·명세의 빈틈을 질문으로 압박해 결정을 다듬는다(grilling 호출 스텁)",
+      "invoke": {
+        "claude": "/grill-me",
+        "codex": "$grill-me"
+      },
+      "updateStrategy": "readd",
+      "addedAt": "2026-10-12",
+      "lastChecked": "2026-10-12",
+      "lastUpdated": "2026-10-12",
+      "reviewNotes": "본문은 grilling 스킬을 호출하는 한 줄. grilling과 함께 유지한다.",
+      "expires": "분기 점검에서 2회 연속 미사용이면 제거"
+    },
+    {
+      "name": "grilling",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "owner": "mattpocock",
+      "repo": "skills",
+      "ref": "main",
+      "upstreamPath": "skills/productivity/grilling",
+      "treeSha": "28aceb4c9567b985cb47f7db88cf23c9f33af8b8",
+      "pinnedCommit": "49dd158d1076134a641b33efb035946536778336",
+      "license": "MIT",
+      "category": "review",
+      "purpose": "grill-me의 본체. 결정이 확정될 때까지 한 번에 하나씩 질문한다",
+      "invoke": {
+        "claude": "/grilling",
+        "codex": "$grilling"
+      },
+      "updateStrategy": "readd",
+      "addedAt": "2026-10-12",
+      "lastChecked": "2026-10-12",
+      "lastUpdated": "2026-10-12",
+      "reviewNotes": "grill-me가 호출한다. 단독 호출도 가능.",
+      "expires": "grill-me와 함께 판단"
+    },
+    {
+      "name": "personal-ui-design",
+      "source": "local",
+      "sourceType": "local",
+      "upstreamPath": null,
+      "license": "프로젝트 자체",
+      "category": "design",
+      "purpose": "docs/design 자료실로 들어가는 라우터. 새 화면·부분 수정·검토·Figma 전달의 읽을 문서를 안내한다",
+      "invoke": {
+        "claude": "/personal-ui-design",
+        "codex": "$personal-ui-design"
+      },
+      "addedAt": "2026-10-06",
+      "reviewNotes": "상세 규칙은 docs/design/에만 두고 스킬에 복제하지 않는다. 두 복사본을 함께 수정한다.",
+      "expires": "docs/design을 쓰는 한 유지"
+    },
+    {
+      "name": "test-driven-development",
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "owner": "obra",
+      "repo": "superpowers",
+      "ref": "main",
+      "upstreamPath": "skills/test-driven-development",
+      "treeSha": "847144cf0824095922c0d4875648b9fa74877e1a",
+      "pinnedCommit": "bb92a77741419a4ab5f06e711a283343f1ada0c3",
+      "license": "MIT",
+      "category": "process",
+      "purpose": "실패하는 테스트를 먼저 쓰고 구현하는 순서를 강제한다",
+      "invoke": {
+        "claude": "/test-driven-development",
+        "codex": "$test-driven-development"
+      },
+      "updateStrategy": "readd",
+      "addedAt": "2026-10-12",
+      "lastChecked": "2026-10-12",
+      "lastUpdated": "2026-10-12",
+      "reviewNotes": "ECC의 ecc:tdd-workflow와 역할이 겹친다. 프로젝트에서는 이 스킬을 기본으로 쓴다.",
+      "expires": "분기 점검에서 2회 연속 미사용이면 제거"
+    },
+    {
+      "name": "web-design-guidelines",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "owner": "vercel-labs",
+      "repo": "agent-skills",
+      "ref": "main",
+      "upstreamPath": "skills/web-design-guidelines",
+      "treeSha": "3116f3e62dbd02b44a598b1aa690d2a8938e8f89",
+      "pinnedCommit": "063bee94c3f4df8453406c830b0a7df0f2860278",
+      "license": "MIT(README 표기, LICENSE 파일 미확인)",
+      "category": "review",
+      "purpose": "UI 코드를 Web Interface Guidelines 기준으로 점검한다(접근성·UX)",
+      "invoke": {
+        "claude": "/web-design-guidelines",
+        "codex": "$web-design-guidelines"
+      },
+      "updateStrategy": "readd",
+      "addedAt": "2026-10-12",
+      "lastChecked": "2026-10-12",
+      "lastUpdated": "2026-10-12",
+      "reviewNotes": "실행 시 원격 가이드라인 문서를 내려받는다(네트워크 필요). Codex는 fetch 도구 유무를 확인한다.",
+      "expires": "분기 점검에서 2회 연속 미사용이면 제거"
+    },
+    {
+      "name": "writing-plans",
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "owner": "obra",
+      "repo": "superpowers",
+      "ref": "main",
+      "upstreamPath": "skills/writing-plans",
+      "treeSha": "cc97fa00eb2ccd4f283e34eb2ba06a48e1e679f7",
+      "pinnedCommit": "bb92a77741419a4ab5f06e711a283343f1ada0c3",
+      "license": "MIT",
+      "category": "planning",
+      "purpose": "명세가 있는 다단계 작업의 구현 계획을 코드 변경 전에 쓴다",
+      "invoke": {
+        "claude": "/writing-plans",
+        "codex": "$writing-plans"
+      },
+      "updateStrategy": "readd",
+      "addedAt": "2026-10-12",
+      "lastChecked": "2026-10-12",
+      "lastUpdated": "2026-10-12",
+      "reviewNotes": "superpowers:executing-plans·subagent-driven-development·using-git-worktrees 참조는 미설치. 실행은 AGENTS.md의 작업 브랜치·PR 절차, 격리는 .worktrees/<작업명> 규칙으로 대체한다. 산출물 docs/superpowers/plans/는 작업 브랜치와 함께 커밋.",
+      "expires": "분기 점검에서 2회 연속 미사용이면 제거"
+    }
+  ]
+}
