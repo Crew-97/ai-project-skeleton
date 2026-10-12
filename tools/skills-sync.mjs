@@ -128,6 +128,7 @@ async function cmdAdd(a) {
   const source = a._[1];
   const name = a.skill;
   if (!source || !name || Array.isArray(name)) throw new Error("사용법: add <owner/repo> --skill <name>");
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) throw new Error(`스킬 이름 규칙 위반: ${name} (소문자·숫자·하이픈만)`);
   const m = loadManifest();
   if (m.skills.some((x) => x.name === name)) throw new Error(`${name}은 이미 매니페스트에 있다. update를 쓴다.`);
   assertClean(m);

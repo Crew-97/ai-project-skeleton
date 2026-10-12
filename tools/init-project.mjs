@@ -23,7 +23,6 @@ const TOKEN_RE = /\{\{[A-Z_]+\}\}/g;
 const git = (args, opts = {}) => run("git", args, { cwd: ROOT, ...opts });
 const isText = (f) => TEXT_EXT.has(path.extname(f)) || [".gitignore", ".gitattributes"].includes(path.basename(f));
 
-function versionOf(a, b) { return a.split(".").map(Number) >= b ? 0 : 0; }
 function atLeast(ver, min) {
   const v = ver.split(".").map(Number), m = min.split(".").map(Number);
   for (let i = 0; i < m.length; i++) { if ((v[i] || 0) > m[i]) return true; if ((v[i] || 0) < m[i]) return false; }
@@ -43,6 +42,7 @@ function remoteInfo() {
 }
 
 function preflight(a) {
+  if (a.push && !a.commit) throw new Error("--push는 --commit과 함께 쓴다.");
   const branch = git(["rev-parse", "--abbrev-ref", "HEAD"]).stdout.trim();
   if (branch !== "main") throw new Error(`main 브랜치에서 실행한다(현재 ${branch}).`);
   if (git(["status", "--porcelain"]).stdout.trim()) throw new Error("작업 트리에 커밋되지 않은 변경이 있다. 먼저 정리한다.");
@@ -135,7 +135,6 @@ function cleanupMain(values, a) {
 
 function pushIfAsked(a) {
   if (!a.push || a["dry-run"]) return;
-  if (!a.commit) throw new Error("--push는 --commit과 함께 쓴다.");
   git(["push", "-u", "origin", "main"]);
   if (!a["skip-records"]) run("git", ["push", "-u", "origin", RECORDS_BRANCH], { cwd: WORKTREE });
 }
