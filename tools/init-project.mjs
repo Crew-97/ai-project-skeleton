@@ -19,6 +19,10 @@ const SKIP_DIRS = [".git", "node_modules", ".claude", ".agents", "tools", ".work
 const TEXT_EXT = new Set([".md", ".json", ".txt", ".yml", ".yaml", ".toml", ".html", ".css", ".js", ".mjs", ".cjs", ".ts"]);
 const RENAME = { _gitignore: ".gitignore", _gitattributes: ".gitattributes" };
 const TOKEN_RE = /\{\{[A-Z_]+\}\}/g;
+// 템플릿 저장소 자신을 알아보는 표지. Use this template로 만든 저장소는 이력이 새로 시작하므로 이 첫 커밋(v0.1.0)이 없다.
+// 이름 검사는 첫 커밋이 잘려 보이지 않는 얕은 clone에서만 쓴다. 템플릿과 같은 이름으로 만든 새 저장소를 막지 않기 위해서다.
+const TEMPLATE_REPO_NAME = "ai-project-skeleton";
+const TEMPLATE_ROOT_COMMIT = "db276f01db8fa4a6ea364fbc819f99de11857efa";
 
 const git = (args, opts = {}) => run("git", args, { cwd: ROOT, ...opts });
 const isText = (f) => TEXT_EXT.has(path.extname(f)) || [".gitignore", ".gitattributes"].includes(path.basename(f));
@@ -41,8 +45,24 @@ function remoteInfo() {
   return m ? { org: m[1], repo: m[2] } : { org: "", repo: path.basename(ROOT) };
 }
 
+/** 템플릿 저장소 자신(또는 그 clone·fork)이면 판단 근거를 돌려주고, 아니면 null을 돌려준다. */
+function templateRepoReason() {
+  const roots = git(["rev-list", "--max-parents=0", "HEAD"], { allowFail: true }).stdout.split(/\s+/);
+  if (roots.includes(TEMPLATE_ROOT_COMMIT)) return `템플릿의 첫 커밋 ${TEMPLATE_ROOT_COMMIT.slice(0, 7)}이 이력에 있다`;
+  const shallow = git(["rev-parse", "--is-shallow-repository"], { allowFail: true }).stdout.trim() === "true";
+  const origin = git(["remote", "get-url", "origin"], { allowFail: true });
+  if (shallow && origin.status === 0 && remoteInfo().repo.toLowerCase() === TEMPLATE_REPO_NAME) return `얕은 clone이고 origin 저장소 이름이 ${TEMPLATE_REPO_NAME}이다`;
+  return null;
+}
+
 function preflight(a) {
   if (a.push && !a.commit) throw new Error("--push는 --commit과 함께 쓴다.");
+  const templateReason = templateRepoReason();
+  if (templateReason && !a["dry-run"]) {
+    throw new Error(`템플릿 저장소 자체에서는 초기화하지 않는다(${templateReason}). 여기서 실행하면 템플릿이 일반 프로젝트로 바뀐다. `
+      + "새 프로젝트는 GitHub의 Use this template로 만든 저장소에서 실행한다. 미리보기는 --dry-run으로 할 수 있다.");
+  }
+  if (templateReason) console.log(`알림: 템플릿 저장소 자체다(${templateReason}). --dry-run이라 미리보기만 한다.`);
   const branch = git(["rev-parse", "--abbrev-ref", "HEAD"]).stdout.trim();
   if (branch !== "main") throw new Error(`main 브랜치에서 실행한다(현재 ${branch}).`);
   if (git(["status", "--porcelain"]).stdout.trim()) throw new Error("작업 트리에 커밋되지 않은 변경이 있다. 먼저 정리한다.");
