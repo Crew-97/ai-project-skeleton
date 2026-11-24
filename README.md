@@ -22,6 +22,12 @@
 | 배포 | 없음 |
 | 스켈레톤 기준 | v{{SKELETON_VERSION}} ({{DATE}} 생성) |
 
+## 필요한 작업에만 꺼내 쓰는 스킬
+
+[선택형 스킬 자료실](skill-library/README.md)에 설계 질문, 디버깅, 문서·표·발표 자료 제작, 세션 인계 등에 쓸 원본 스킬 48개와 Spec Kit 양식 5개를 모았다. 프로젝트를 만들면 자료만 함께 복사된다. 사용할 때는 원하는 파일을 요청에서 직접 지정한다.
+
+예를 들어 “지금까지 배제한 가설과 남은 실험을 [handoff](skill-library/sources/matt/skills/productivity/handoff/SKILL.md) 방식으로 정리해 줘”라고 요청한다. 협업 제안서를 쓸 때는 [문서 공동 작성](skill-library/sources/anthropic/skills/doc-coauthoring/SKILL.md), 기존 설계를 그릴 때는 [아키텍처 도식](skill-library/sources/diagram/skills/stack-diagram/SKILL.md)을 골라도 된다. 기본 등록 스킬은 [활성 스킬 목록](docs/하네스/스킬목록.md)에서 따로 관리한다.
+
 ## 시작하기
 
 - 공통 작업 규칙: [AGENTS.md](AGENTS.md). Claude Code는 `CLAUDE.md`가 이 파일을 가져온다.

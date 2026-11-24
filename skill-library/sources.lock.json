@@ -1,0 +1,323 @@
+[
+  {
+    "collection": "anthropic",
+    "repository": "anthropics/skills",
+    "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+    "entries": [
+      {
+        "path": "skills/doc-coauthoring",
+        "sha": "d9df960e61fe2bafe9183e37de6f9f6b73b74087"
+      },
+      {
+        "path": "skills/brand-guidelines",
+        "sha": "1dc8bd3584b80568edae7da16382363e24ecf0f0"
+      },
+      {
+        "path": "skills/internal-comms",
+        "sha": "9869687dcf6deb6802ca88ac11e67b6f7278017a"
+      },
+      {
+        "path": "skills/frontend-design",
+        "sha": "d79e2a5bb4df4a386c2adcdd9ab8709bba28c3f6"
+      },
+      {
+        "path": "skills/theme-factory",
+        "sha": "e05534d132fb1b21f9917840874758e30f0a9b1a"
+      },
+      {
+        "path": "skills/docx",
+        "sha": "1ee48004300dcd1b30aa2aec2246c0b4f54c5f89"
+      },
+      {
+        "path": "skills/xlsx",
+        "sha": "aad9fca510bd437479fdd5f55cbd70247f7b5780"
+      },
+      {
+        "path": "skills/pptx",
+        "sha": "1c0176bffc8752e4c4a22eaa8e142a55cc178990"
+      },
+      {
+        "path": "skills/pdf",
+        "sha": "ff7f37394819e5fa311324f953e3c0053a12309d"
+      }
+    ],
+    "notices": [
+      "THIRD_PARTY_NOTICES.md",
+      "README.md"
+    ]
+  },
+  {
+    "collection": "openai",
+    "repository": "openai/skills",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431",
+    "entries": [
+      {
+        "path": "skills/.curated/define-goal",
+        "sha": "eac32ae7b2ef0061267e908c316c29ec18f87a33"
+      },
+      {
+        "path": "skills/.curated/gh-address-comments",
+        "sha": "042316bece4a9f832145dcff7d5506e99fe3ecf1"
+      },
+      {
+        "path": "skills/.curated/jupyter-notebook",
+        "sha": "ed23a98404260af659ef6bae9cb734bcfb0ca6c2"
+      },
+      {
+        "path": "skills/.curated/notion-knowledge-capture",
+        "sha": "844c91327ff8746ffe08b034c60d781de893247b"
+      },
+      {
+        "path": "skills/.curated/notion-research-documentation",
+        "sha": "e4260c6e8cd79bef35127cfb4aefe8e5f74280ac"
+      },
+      {
+        "path": "skills/.curated/notion-spec-to-implementation",
+        "sha": "0992413c821cf9d2f4fcbe165474bc896509491f"
+      }
+    ],
+    "notices": []
+  },
+  {
+    "collection": "ecc",
+    "repository": "affaan-m/ECC",
+    "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "entries": [
+      {
+        "path": "skills/architecture-decision-records",
+        "sha": "8ef1b47817b880d5c5668fbd3ab8cd231e4fc960"
+      },
+      {
+        "path": "skills/codebase-onboarding",
+        "sha": "0b07c79e5f5b4d54047eaeaffb484a30d6332012"
+      },
+      {
+        "path": "skills/context-budget",
+        "sha": "ffcf71f3546d131bc4ef9d23491f7d722cf3e272"
+      },
+      {
+        "path": "skills/cost-aware-llm-pipeline",
+        "sha": "e34c5789a5f01ee4144eb9886733c7ca2f0dcca5"
+      },
+      {
+        "path": "skills/docs-governance",
+        "sha": "82c0c25d944a5724073a6cf0a208be0d4637be6b"
+      },
+      {
+        "path": "skills/strategic-compact",
+        "sha": "e6aaaf15b106aca085d9adddff245e8344f02ce7"
+      },
+      {
+        "path": "skills/verification-loop",
+        "sha": "39868fe42ac9cfbda008f2428744baf4904702e7"
+      },
+      {
+        "path": "skills/tdd-workflow",
+        "sha": "454be0464271721c6b45c8f02be012b9670127df"
+      }
+    ],
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "collection": "superpowers",
+    "repository": "obra/superpowers",
+    "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+    "entries": [
+      {
+        "path": "skills/receiving-code-review",
+        "sha": "b5e154fc3ec7a6a0b1e710eebacc2168620cc428"
+      },
+      {
+        "path": "skills/requesting-code-review",
+        "sha": "f4a6749898702895ea4fd57c7f186cf43205b99a"
+      },
+      {
+        "path": "skills/systematic-debugging",
+        "sha": "774f23e27e35cb0a89ede39156e7b079fbb84190"
+      },
+      {
+        "path": "skills/verification-before-completion",
+        "sha": "a4cb0b69aaefeab540947a7f1642bdaad810e37a"
+      },
+      {
+        "path": "skills/dispatching-parallel-agents",
+        "sha": "15697cb0726c26a66bff737494e8b5266667ba0c"
+      }
+    ],
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "collection": "matt",
+    "repository": "mattpocock/skills",
+    "commit": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+    "entries": [
+      {
+        "path": "skills/engineering/grill-with-docs",
+        "sha": "eedaf2562c83155115e9c649fa3ecaac2e10e81d"
+      },
+      {
+        "path": "skills/productivity/handoff",
+        "sha": "ce24892bd2d4b9e7fd5ac9b95c03175e18bef388"
+      },
+      {
+        "path": "skills/productivity/teach",
+        "sha": "3fd617b610e59acbb99644de1ef37e394ff53cd1"
+      },
+      {
+        "path": "skills/productivity/writing-for-agents",
+        "sha": "ad2925850efb8973a72d2e666f7a975f9a2d4a9b"
+      },
+      {
+        "path": "skills/engineering/domain-modeling",
+        "sha": "ea30ee454ba264543dbe40737973b1a5afb9f0e6"
+      }
+    ],
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "collection": "every",
+    "repository": "EveryInc/compound-engineering-plugin",
+    "commit": "fcb5e3adc1890db34f482f73e2449f3c57a2f423",
+    "entries": [
+      {
+        "path": "skills/ce-compound",
+        "sha": "2be8e6446afadfd29c577f614705b194d9048bf0"
+      },
+      {
+        "path": "skills/ce-handoff",
+        "sha": "d0c866c34117ab2a543caa155618ae9c1e0623b8"
+      },
+      {
+        "path": "skills/ce-retro",
+        "sha": "5831f9129763b8b5f5b48b9f70435b5b81ff84a4"
+      },
+      {
+        "path": "skills/ce-doc-review",
+        "sha": "622495aaa331ec08a94fa7b985c424edd15bfc97"
+      }
+    ],
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "collection": "bmad",
+    "repository": "bmad-code-org/BMAD-METHOD",
+    "commit": "e435a22574fe55722841086e5566420178b98df3",
+    "entries": [
+      {
+        "path": "skills/core-tools/bmad-brainstorming",
+        "sha": "20f4fbf222fb90051456ced67b4ddc587e3fc909"
+      },
+      {
+        "path": "skills/method/bmad-architecture",
+        "sha": "de0b4e804a46ffaad842368a103f3573605cc3fc"
+      },
+      {
+        "path": "skills/method/bmad-retrospective",
+        "sha": "f0c495e26e188b2a448d8ef45d75c4e0807f313f"
+      },
+      {
+        "path": "skills/method/bmad-project-context",
+        "sha": "8770e7440e9c3b02baafecb219a0d11c07caf6fa"
+      }
+    ],
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "collection": "openspec",
+    "repository": "Fission-AI/OpenSpec",
+    "commit": "0c737dc1b543249b38b0f4716816fcf493d894dd",
+    "entries": [
+      {
+        "path": "skills/openspec-explore",
+        "sha": "e28ef0a32fff065a6f4f18e6e8d2fa3109d33eed"
+      },
+      {
+        "path": "skills/openspec-propose",
+        "sha": "3cf4ecb86a0d1d812657801ad0e0a18911a46d10"
+      },
+      {
+        "path": "skills/openspec-verify-change",
+        "sha": "e0f1c2536e019bdc96f41e78e6cd705e5e7d157f"
+      },
+      {
+        "path": "skills/openspec-archive-change",
+        "sha": "b936998a7f9b28d2e99e8ee9be55187214abe1af"
+      }
+    ],
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "collection": "vercel",
+    "repository": "vercel-labs/agent-skills",
+    "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+    "entries": [
+      {
+        "path": "skills/composition-patterns",
+        "sha": "bf90d0a4b83ea054653350f9c67f6de235d3a368"
+      },
+      {
+        "path": "skills/writing-guidelines",
+        "sha": "17d954cadfb8dec50bf0c707c9e7634be9ae9fe8"
+      }
+    ],
+    "notices": [
+      "README.md"
+    ]
+  },
+  {
+    "collection": "diagram",
+    "repository": "caru-ini/stack-diagram",
+    "commit": "f6c5785a3349e1baba73026948ffb6c166e71db9",
+    "entries": [
+      {
+        "path": "skills/stack-diagram",
+        "sha": "a83c7041a4c4faaf9d6aa8d6b9ee4f1e4812106a"
+      }
+    ],
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "collection": "speckit",
+    "repository": "github/spec-kit",
+    "commit": "a55782f1f1e7f2469cb204843c05d1a42fa2fae7",
+    "entries": [
+      {
+        "path": "templates/constitution-template.md",
+        "sha": "a4670ff46919b276a4c9663b4ca51830108fcfc0"
+      },
+      {
+        "path": "templates/spec-template.md",
+        "sha": "ceb28776215a098e977650ac090c785dcbf53651"
+      },
+      {
+        "path": "templates/plan-template.md",
+        "sha": "36f2eab16880bac670fe43cbe7ef2b9bc8c3aa2f"
+      },
+      {
+        "path": "templates/tasks-template.md",
+        "sha": "7fff087cc5a3c51a889d865fd9126607a032d233"
+      },
+      {
+        "path": "templates/checklist-template.md",
+        "sha": "9d1e801c3e168869a04ab60c66ca0dae4a77614f"
+      }
+    ],
+    "notices": [
+      "LICENSE"
+    ]
+  }
+]

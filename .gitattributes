@@ -18,3 +18,6 @@
 *.webp binary
 _gitignore text eol=lf
 _gitattributes text eol=lf
+
+# Preserve upstream Git blobs in optional skill snapshots.
+skill-library/sources/** -text !eol
