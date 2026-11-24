@@ -4,6 +4,9 @@
 /.codex/
 /.claude/*
 !/.claude/skills/
+!/.claude/commands/
+/.claude/commands/*
+!/.claude/commands/session.md
 /.gemini/
 
 # 로컬 worktree와 일회성 검증 산출물
