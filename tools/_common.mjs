@@ -58,8 +58,8 @@ export function walk(dir, { skip = [] } = {}) {
     const cur = stack.pop();
     if (!fs.existsSync(cur)) continue;
     for (const ent of fs.readdirSync(cur, { withFileTypes: true })) {
-      if (skip.includes(ent.name)) continue;
       const p = path.join(cur, ent.name);
+      if (skip.includes(ent.name) || skip.includes(p)) continue;
       if (ent.isDirectory()) stack.push(p);
       else if (ent.isFile()) out.push(p);
     }
