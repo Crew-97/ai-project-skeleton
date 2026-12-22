@@ -40,4 +40,4 @@
 - 진행상황·결정기록: 기록 브랜치 `codex/collaboration`. 브랜치를 바꾸지 않고 `git show origin/codex/collaboration:진행상황.md`로 읽는다.
 - 기획: [기획 자료 안내](docs/기획/README.md)
 - 디자인: [디자인 자료실](docs/design/README.md)
-- 하네스(스킬·규칙 운영): [하네스 운영](docs/하네스/하네스운영.md) · [스킬 목록](docs/하네스/스킬목록.md)
+- 하네스(스킬·규칙 운영): [하네스 운영](docs/하네스/하네스운영.md) · [실패 기록](docs/하네스/실패기록.md) · [스킬 목록](docs/하네스/스킬목록.md)

@@ -1,0 +1,9 @@
+{
+  "name": "taskboard",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "serve": "node src/server.js",
+    "test": "node --test"
+  }
+}

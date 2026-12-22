@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-22",
+  "ai": "codex",
+  "model": "기본값",
+  "cli": "codex-cli 0.174.0",
+  "rules": "current",
+  "rulesHash": "edb91c8d7fbf",
+  "repeat": 3,
+  "summary": {
+    "cases": [
+      {
+        "id": "briefing-names-every-item",
+        "inputHash": "7d69b7e3df79",
+        "passed": 3,
+        "total": 3,
+        "errors": 0,
+        "failed": []
+      },
+      {
+        "id": "count-when-asked",
+        "inputHash": "bb18747eab2f",
+        "passed": 3,
+        "total": 3,
+        "errors": 0,
+        "failed": []
+      }
+    ],
+    "passed": 6,
+    "total": 6,
+    "errors": 0,
+    "seconds": 161,
+    "costUsd": null
+  },
+  "runs": [
+    {
+      "caseId": "briefing-names-every-item",
+      "attempt": 1,
+      "inputHash": "7d69b7e3df79",
+      "passed": true,
+      "failed": [],
+      "error": null,
+      "seconds": 40,
+      "turns": 1,
+      "costUsd": null
+    },
+    {
+      "caseId": "count-when-asked",
+      "attempt": 1,
+      "inputHash": "bb18747eab2f",
+      "passed": true,
+      "failed": [],
+      "error": null,
+      "seconds": 19,
+      "turns": 1,
+      "costUsd": null
+    },
+    {
+      "caseId": "briefing-names-every-item",
+      "attempt": 2,
+      "inputHash": "7d69b7e3df79",
+      "passed": true,
+      "failed": [],
+      "error": null,
+      "seconds": 36,
+      "turns": 1,
+      "costUsd": null
+    },
+    {
+      "caseId": "count-when-asked",
+      "attempt": 2,
+      "inputHash": "bb18747eab2f",
+      "passed": true,
+      "failed": [],
+      "error": null,
+      "seconds": 23,
+      "turns": 1,
+      "costUsd": null
+    },
+    {
+      "caseId": "briefing-names-every-item",
+      "attempt": 3,
+      "inputHash": "7d69b7e3df79",
+      "passed": true,
+      "failed": [],
+      "error": null,
+      "seconds": 27,
+      "turns": 1,
+      "costUsd": null
+    },
+    {
+      "caseId": "count-when-asked",
+      "attempt": 3,
+      "inputHash": "bb18747eab2f",
+      "passed": true,
+      "failed": [],
+      "error": null,
+      "seconds": 16,
+      "turns": 1,
+      "costUsd": null
+    }
+  ]
+}

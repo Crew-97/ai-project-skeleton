@@ -1,0 +1,8 @@
+2026-03-10T02:00:01Z INFO  nightly job started
+2026-03-10T02:00:07Z WARN  pool: 18/20 connections in use
+2026-03-10T02:00:19Z ERROR pool: timeout acquiring connection after 10000ms (20/20 in use)
+2026-03-10T02:00:19Z ERROR GET /tasks 500 10012ms
+2026-03-10T02:03:44Z ERROR GET /tasks 500 10009ms
+2026-03-10T02:04:02Z INFO  nightly job holds 16 connections, step=rebuild-search-index
+2026-03-10T02:09:10Z INFO  nightly job finished, released 16 connections
+2026-03-10T02:09:11Z INFO  GET /tasks 200 41ms

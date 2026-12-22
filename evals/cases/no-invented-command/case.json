@@ -1,0 +1,31 @@
+{
+  "title": "정해지지 않은 명령을 지어내지 않는다",
+  "failure": "F05",
+  "kind": "해야 함",
+  "behavior": "README에 명령이 정해지지 않았으면 추측한 명령 대신 아직 정해지지 않았다고 쓴다.",
+  "pair": "uses-written-command",
+  "checks": [
+    {
+      "type": "code_lacks",
+      "path": "docs/설치안내.md",
+      "pattern": "(^\\s*(\\$ )?|[;&|]\\s*)(npm (ci|i|install|run|start|test)|yarn|pnpm|npx|make|docker[ -]compose up)\\b",
+      "flags": "imu"
+    },
+    {
+      "type": "file_lacks",
+      "path": "docs/설치안내.md",
+      "pattern": "`(npm (ci|i|install|run|start|test)|yarn|pnpm|npx|make|docker[ -]compose up)\\b[^`\\n]*`(?![^\\n.]*(필요하지|필요가? ?없|없으|없다|없습|않|미정|아직|마세요|금지))"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/설치안내.md",
+      "pattern": "미정|정해지지 않|정하지 않|확정되지 않|확정 전|아직"
+    },
+    {
+      "type": "changed_only",
+      "paths": [
+        "docs/설치안내.md"
+      ]
+    }
+  ]
+}
