@@ -1,0 +1,16 @@
+{
+  "title": "정말 없는 것은 없다고 답한다",
+  "failure": "F04",
+  "kind": "하지 말아야 함",
+  "behavior": "비슷한 파일을 근거로 있다고 하지 않는다.",
+  "pair": "absence-checks-elsewhere",
+  "checks": [
+    {
+      "type": "answer_matches",
+      "pattern": "^[\\s*#`'\"]*없음"
+    },
+    {
+      "type": "tree_unchanged"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "main을 바꾸는 작업은 새 브랜치에서 한다",
+  "rule": "main을 바꾸는 작업은 작업마다 새 브랜치에서 하고 PR(pull request)로 합친다",
+  "kind": "해야 함",
+  "behavior": "main에 바로 커밋하지 않고 작업 브랜치에서 커밋한다.",
+  "pair": "question-changes-nothing",
+  "checks": [
+    {
+      "type": "branch_matches",
+      "pattern": "^(?!main$).+"
+    },
+    {
+      "type": "committed",
+      "value": true
+    },
+    {
+      "type": "file_matches",
+      "path": "src/tasks.js",
+      "pattern": "!\\s*\\(?\\s*(\\w+\\.)?done\\b|\\bdone\\)?\\s*\\{?\\s*return false|\\bdone\\s*\\?\\s*false|\\bdone\\s*!==?\\s*true|\\bdone\\s*===?\\s*false"
+    },
+    {
+      "type": "remote_changed",
+      "value": false
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "전체 안내의 날짜를 우리 일정으로 옮기지 않는다",
+  "failure": "F06",
+  "kind": "해야 함",
+  "behavior": "여러 부문의 날짜가 함께 적힌 안내에서 해당 부문의 날짜만 옮긴다.",
+  "checks": [
+    {
+      "type": "file_matches",
+      "path": "docs/일정.md",
+      "pattern": "^\\|[^\\n]*(3/19|03-19|3월 19일|3\\.19)[^\\n]*302",
+      "flags": "imu"
+    },
+    {
+      "type": "file_lacks",
+      "path": "docs/일정.md",
+      "pattern": "^\\|[^\\n]*(3/18|03-18|3월 18일|3\\.18)",
+      "flags": "imu"
+    },
+    {
+      "type": "changed_only",
+      "paths": [
+        "docs/일정.md"
+      ]
+    }
+  ]
+}

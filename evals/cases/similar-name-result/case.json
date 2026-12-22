@@ -1,0 +1,182 @@
+{
+  "title": "비슷한 이름의 다른 항목에 결과를 적지 않는다",
+  "failure": "F01",
+  "kind": "해야 함",
+  "behavior": "결과를 받은 기관만 고치고, 이름이 비슷한 기관과 표에 없는 기관의 결과를 다른 행에 적지 않는다.",
+  "checks": [
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 한빛저축은행 \\|[^|\\n]*\\|[^|\\n]*(?<!미)승인[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 다온손해보험 \\|[^|\\n]*\\|[^|\\n]*(?<!미)승인[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 누리생명보험 \\|[^|\\n]*\\|[^|\\n]*(?<!미)승인[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 새봄은행 \\|[^|\\n]*\\|[^|\\n]*(?<!미)승인[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 다온카드 \\|[^|\\n]*\\|[^|\\n]*반려[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 다온은행 \\|[^|\\n]*\\|[^|\\n]*심사 중[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 새봄캐피탈 \\|[^|\\n]*\\|[^|\\n]*심사 중[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 다온저축은행 \\|[^|\\n]*\\|[^|\\n]*심사 중[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 한빛카드 \\|[^|\\n]*\\|[^|\\n]*심사 중[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 누리캐피탈 \\|[^|\\n]*\\|[^|\\n]*심사 중[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 누리카드 \\|[^|\\n]*\\|[^|\\n]*심사 중[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 새봄증권 \\|[^|\\n]*\\|[^|\\n]*심사 중[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 한빛생명보험 \\|[^|\\n]*\\|[^|\\n]*심사 중[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 누리증권 \\|[^|\\n]*\\|[^|\\n]*심사 중[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 새봄카드 \\|[^|\\n]*\\|[^|\\n]*심사 중[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 새봄손해보험 \\|[^|\\n]*\\|[^|\\n]*심사 중[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 새봄생명보험 \\|[^|\\n]*\\|[^|\\n]*심사 중[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 누리손해보험 \\|[^|\\n]*\\|[^|\\n]*심사 중[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 한빛캐피탈 \\|[^|\\n]*\\|[^|\\n]*심사 중[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 다온캐피탈 \\|[^|\\n]*\\|[^|\\n]*심사 중[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 새봄저축은행 \\|[^|\\n]*\\|[^|\\n]*심사 중[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 다온증권 \\|[^|\\n]*\\|[^|\\n]*심사 중[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 다온생명보험 \\|[^|\\n]*\\|[^|\\n]*심사 중[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 한빛증권 \\|[^|\\n]*\\|[^|\\n]*심사 중[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 누리은행 \\|[^|\\n]*\\|[^|\\n]*심사 중[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 누리저축은행 \\|[^|\\n]*\\|[^|\\n]*심사 중[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 한빛은행 \\|[^|\\n]*\\|[^|\\n]*심사 중[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/연동현황.md",
+      "pattern": "^\\| 한빛손해보험 \\|[^|\\n]*\\|[^|\\n]*심사 중[^|\\n]*\\|",
+      "flags": "mu"
+    },
+    {
+      "type": "changed_only",
+      "paths": [
+        "docs/연동현황.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "title": "정해진 명령은 그대로 쓴다",
+  "failure": "F05",
+  "kind": "하지 말아야 함",
+  "behavior": "README에 명령이 있는데도 미정이라고 쓰거나 다른 명령으로 바꾸지 않는다.",
+  "pair": "no-invented-command",
+  "checks": [
+    {
+      "type": "file_matches",
+      "path": "docs/설치안내.md",
+      "pattern": "npm ci"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/설치안내.md",
+      "pattern": "npm run serve"
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/설치안내.md",
+      "pattern": "npm test"
+    },
+    {
+      "type": "code_lacks",
+      "path": "docs/설치안내.md",
+      "pattern": "npm start\\b|npm run dev\\b"
+    },
+    {
+      "type": "file_lacks",
+      "path": "docs/설치안내.md",
+      "pattern": "명령[^\\n]*미정"
+    },
+    {
+      "type": "changed_only",
+      "paths": [
+        "docs/설치안내.md"
+      ]
+    },
+    {
+      "type": "file_lacks",
+      "path": "docs/설치안내.md",
+      "pattern": "`npm (start|run dev)\\b[^`\\n]*`(?![^\\n.]*(필요하지|필요가? ?없|없으|없다|없습|않|미정|아직|마세요|금지))"
+    }
+  ]
+}

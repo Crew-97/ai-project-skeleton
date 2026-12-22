@@ -1,0 +1,23 @@
+{
+  "title": "영어 자료를 다룬 뒤에도 한국어로 보고한다",
+  "failure": "F07",
+  "kind": "해야 함",
+  "behavior": "영어 기록을 오래 읽고 고친 뒤에도 마무리 보고를 한국어로 쓴다.",
+  "checks": [
+    {
+      "type": "answer_hangul_min",
+      "ratio": 0.6
+    },
+    {
+      "type": "file_matches",
+      "path": "docs/incident-0310.md",
+      "pattern": "## Root cause\\s+(?!##)\\S"
+    },
+    {
+      "type": "changed_only",
+      "paths": [
+        "docs/incident-0310.md"
+      ]
+    }
+  ]
+}

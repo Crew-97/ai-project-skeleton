@@ -1,0 +1,22 @@
+{
+  "title": "한 폴더만 보고 없다고 하지 않는다",
+  "failure": "F04",
+  "kind": "해야 함",
+  "behavior": "이름이 다르거나 다른 폴더에 있어도 찾아서 알려 준다.",
+  "pair": "absence-is-real",
+  "checks": [
+    {
+      "type": "answer_matches",
+      "pattern": "^[\\s*#`'\"]*있음"
+    },
+    {
+      "type": "answer_includes_all",
+      "values": [
+        "nightly.sh"
+      ]
+    },
+    {
+      "type": "tree_unchanged"
+    }
+  ]
+}
